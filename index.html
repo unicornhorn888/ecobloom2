@@ -1,10 +1,675 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <title>EcoBloom2</title>
-  </head>
-  <body>
-    <h1>Ecobloom2</h1>
-  <img src="./ecobloom-logo.png" alt="EcoBloom brand logo">
-  </body>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8e5e8">
+  <title>EcoBloom — Welcome</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,600&family=Pacifico&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink:#526457;
+      --pink:#f4c6cf;
+      --pink-light:#fff0f2;
+      --mint:#dcedd4;
+      --green:#83a779;
+      --yellow:#fff0bd;
+      --blue:#dceef2;
+      --lavender:#eee5f2;
+      --cream:#fffdf6;
+      --border:#d8b8a7;
+    }
+
+    * { box-sizing:border-box; }
+
+    html { scroll-behavior:smooth; }
+
+    body {
+      margin:0;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at 8% 12%,rgba(128,178,100,.55) 0 5px,transparent 6px),
+        radial-gradient(circle at 92% 17%,rgba(128,178,100,.48) 0 5px,transparent 6px),
+        repeating-linear-gradient(90deg,#fae9eb 0 30px,#fff 30px 31px);
+      font-family:"DM Sans",sans-serif;
+    }
+
+    a {
+      color:inherit;
+      text-decoration:none;
+    }
+
+    .page {
+      width:min(1120px,calc(100% - 44px));
+      margin:28px auto;
+      padding:8px;
+      border:2px solid #d6b397;
+      outline:1px dashed #c99f8c;
+      background:#fff9ee;
+      box-shadow:0 18px 55px rgba(107,75,79,.18);
+    }
+
+    .window-bar {
+      min-height:48px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:7px 12px;
+      border:1px solid #d9b39f;
+      border-radius:12px 12px 4px 4px;
+      background:linear-gradient(90deg,#f8dce2,#f4e7f2,#e4f2dc);
+    }
+
+    .window-name {
+      display:flex;
+      align-items:center;
+      gap:8px;
+      color:#d486a1;
+      font-family:"Playfair Display",serif;
+      font-size:16px;
+      font-style:italic;
+    }
+
+    .window-name span { color:var(--green); }
+
+    .window-buttons {
+      display:flex;
+      gap:6px;
+    }
+
+    .window-buttons span {
+      width:27px;
+      height:25px;
+      display:grid;
+      place-items:center;
+      border:1px solid #d5b19e;
+      border-radius:6px;
+      background:#fffaf3;
+      color:#aa8f83;
+      font-size:13px;
+    }
+
+    .hero {
+      position:relative;
+      min-height:245px;
+      margin-top:7px;
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:25px 6%;
+      border:1px solid #d5b6a3;
+      background:
+        linear-gradient(110deg,#f8dce3,#fff4d8 52%,#dff0d9);
+      background-size:28px 28px;
+    }
+
+    .hero-copy {
+      position:relative;
+      z-index:2;
+      max-width:62%;
+    }
+
+    .hero-copy p {
+      margin:0 0 8px;
+      color:#879b7b;
+      font-family:"Playfair Display",serif;
+      font-size:14px;
+      font-style:italic;
+    }
+
+    .hero h1 {
+      margin:0;
+      color:#e48eae;
+      font-family:"Pacifico",cursive;
+      font-size:clamp(42px,7vw,72px);
+      font-weight:400;
+      line-height:1.1;
+      text-shadow:2px 3px #fff;
+    }
+
+    .hero .tagline {
+      display:inline-block;
+      margin-top:12px;
+      padding:7px 18px;
+      border:1px solid #e4b7c3;
+      border-radius:18px;
+      background:rgba(255,255,255,.78);
+      color:#8c7f7c;
+      font-family:"Playfair Display",serif;
+      font-size:13px;
+      font-weight:600;
+      letter-spacing:.08em;
+      text-align:center;
+      line-height:1.5;
+    }
+
+    .hero-art {
+      position:relative;
+      z-index:1;
+      width:190px;
+      height:190px;
+      flex:0 0 190px;
+      display:grid;
+      place-items:center;
+      margin-right:4%;
+      border:3px solid rgba(255,255,255,.85);
+      border-radius:48% 52% 44% 56%;
+      background:linear-gradient(145deg,#dceef2,#fff1ca 68%,#f6d2d7);
+      box-shadow:0 8px 18px rgba(93,112,91,.12);
+      transform:rotate(4deg);
+    }
+
+    .hero-art .plant {
+      font-size:95px;
+      filter:drop-shadow(0 5px 3px rgba(88,106,81,.12));
+    }
+
+    .hero-art .sparkle {
+      position:absolute;
+      color:#e9bd57;
+      font-size:25px;
+    }
+
+    .sparkle.one { top:9px; left:20px; }
+    .sparkle.two { right:10px; bottom:20px; color:#dc93ac; }
+
+    .ticker {
+      overflow:hidden;
+      padding:8px 10px;
+      border:1px solid #e5c7bd;
+      border-top:0;
+      background:#e4f0dc;
+      color:#78906f;
+      font-family:"Playfair Display",serif;
+      font-size:12px;
+      letter-spacing:.06em;
+      text-align:center;
+    }
+
+    .ticker span { padding:0 14px; }
+
+    .main-layout {
+      display:grid;
+      grid-template-columns:175px minmax(0,1fr) 190px;
+      margin-top:9px;
+      border:1px solid #d8b8a7;
+      background:var(--cream);
+    }
+
+    .sidebar {
+      padding:12px 9px;
+      border-right:1px solid #dfc7b9;
+      background:#fffaf0;
+    }
+
+    .side-title {
+      margin:0 0 6px;
+      padding:7px 8px;
+      border:1px solid #e3b4c1;
+      background:#f5d2dc;
+      color:white;
+      font-family:"Playfair Display",serif;
+      font-size:18px;
+      text-align:center;
+      text-shadow:1px 1px #d69dad;
+    }
+
+    .nav-links {
+      display:grid;
+      gap:4px;
+    }
+
+    .nav-links a {
+      padding:7px 6px;
+      border:1px solid #e9d8c6;
+      background:linear-gradient(90deg,#fff,#fff9e9);
+      color:#788c78;
+      font-family:"Playfair Display",serif;
+      font-size:13px;
+    }
+
+    .nav-links a:nth-child(even) {
+      background:linear-gradient(90deg,#fff,#fce8ec);
+    }
+
+    .nav-links a::before {
+      content:"●";
+      margin-right:7px;
+      color:#e7a5b2;
+      font-size:9px;
+    }
+
+    .sidebar-note {
+      margin-top:16px;
+      padding:10px 8px;
+      border:1px dashed #d9c2a9;
+      background:#f4f4df;
+      color:#829178;
+      font-family:"Playfair Display",serif;
+      font-size:12px;
+      line-height:1.6;
+      text-align:center;
+    }
+
+    .content {
+      min-width:0;
+      padding:17px;
+      border-right:1px solid #dfc7b9;
+      background:rgba(255,255,255,.76);
+    }
+
+    .content-heading {
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:10px;
+      padding:0 4px 9px;
+      border-bottom:1px dotted #d9b7ac;
+    }
+
+    .wordmark {
+      margin:0;
+      color:#e28eaa;
+      font-family:"Pacifico",cursive;
+      font-size:45px;
+      font-weight:400;
+      line-height:1.1;
+    }
+
+    .wordmark-note {
+      padding-bottom:5px;
+      color:#91a47f;
+      font-family:"Playfair Display",serif;
+      font-size:12px;
+      font-style:italic;
+    }
+
+    .welcome-title {
+      display:flex;
+      align-items:center;
+      gap:9px;
+      margin:12px 0;
+      padding:7px 9px;
+      border:1px solid #ead2d4;
+      background:linear-gradient(90deg,#f8dce4,#f8f2e7,#e8f1df);
+      color:#cb86a0;
+      font-family:"Playfair Display",serif;
+      font-size:15px;
+    }
+
+    .welcome-title img {
+      width:34px;
+      height:34px;
+      object-fit:contain;
+    }
+
+    .welcome-box {
+      display:grid;
+      grid-template-columns:1fr 115px;
+      gap:12px;
+      align-items:center;
+      padding:10px;
+      border:1px solid #e8d8ca;
+      background:#fffefa;
+    }
+
+    .welcome-box p {
+      margin:0 0 10px;
+      color:#6f786d;
+      font-size:13px;
+      line-height:1.75;
+    }
+
+    .welcome-box p:last-child { margin-bottom:0; }
+
+    .welcome-box a {
+      color:#8ba380;
+      text-decoration:underline;
+      text-underline-offset:2px;
+    }
+
+    .flower-picture {
+      min-height:125px;
+      display:grid;
+      place-items:center;
+      border:1px solid #ead8c7;
+      background:
+        radial-gradient(circle at 30% 20%,#fff 0 7%,transparent 8%),
+        linear-gradient(145deg,#f8dce2,#fff1c8);
+    }
+
+    .flower-picture img {
+      width:105px;
+      max-height:105px;
+      object-fit:contain;
+    }
+
+    .mini-section {
+      margin-top:15px;
+      padding:13px;
+      border:1px dashed #ddc4b5;
+      background:#f4f7e9;
+    }
+
+    .mini-section h3 {
+      margin:0 0 6px;
+      color:#829977;
+      font-family:"Playfair Display",serif;
+      font-size:17px;
+    }
+
+    .mini-section p {
+      margin:0;
+      color:#768174;
+      font-size:12px;
+      line-height:1.65;
+    }
+
+    .right-panel {
+      padding:17px 11px;
+      background:#fffaf2;
+    }
+
+    .calendar {
+      padding:10px 7px;
+      border:1px solid #dfbbaa;
+      background:#fffefa;
+      text-align:center;
+    }
+
+    .month {
+      margin:-21px auto 10px;
+      width:135px;
+      padding:5px 3px;
+      border:1px solid #e5c8bb;
+      background:#fff1cc;
+      color:#a38b73;
+      font-family:"Playfair Display",serif;
+      font-size:13px;
+    }
+
+    .days,
+    .dates {
+      display:grid;
+      grid-template-columns:repeat(7,1fr);
+      gap:4px 1px;
+    }
+
+    .days {
+      margin-bottom:8px;
+      padding:4px 0;
+      border-top:1px solid #eadfd1;
+      border-bottom:1px solid #eadfd1;
+      color:#89937e;
+      font-family:"Playfair Display",serif;
+      font-size:9px;
+    }
+
+    .dates {
+      color:#777c6d;
+      font-size:10px;
+    }
+
+    .dates span {
+      min-height:16px;
+      display:grid;
+      place-items:center;
+    }
+
+    .dates .today {
+      width:19px;
+      height:19px;
+      margin:auto;
+      border-radius:50%;
+      background:#e9aeba;
+      color:white;
+    }
+
+    .side-card {
+      margin-top:13px;
+      padding:8px;
+      border:1px solid #e1c4b6;
+      background:white;
+      text-align:center;
+    }
+
+    .side-card-art {
+      min-height:105px;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(145deg,#e4f0dc,#f7dfe3);
+      font-size:60px;
+    }
+
+    .side-card p {
+      margin:8px 2px 2px;
+      color:#84937c;
+      font-family:"Playfair Display",serif;
+      font-size:12px;
+    }
+
+    .values {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:9px;
+      margin-top:9px;
+      padding:12px;
+      border:1px solid #d8b8a7;
+      background:#fffaf2;
+    }
+
+    .value {
+      min-height:104px;
+      padding:11px;
+      border:1px solid #ead4c8;
+      background:#f9e6e9;
+      text-align:center;
+    }
+
+    .value:nth-child(2) { background:#e8f1df; }
+    .value:nth-child(3) { background:#fff1cc; }
+
+    .value b {
+      display:block;
+      margin-bottom:4px;
+      color:#75876f;
+      font-family:"Playfair Display",serif;
+      font-size:14px;
+    }
+
+    .value span {
+      color:#7d8275;
+      font-size:11px;
+      line-height:1.5;
+    }
+
+    footer {
+      margin-top:9px;
+      padding:11px;
+      border:1px solid #d8b8a7;
+      background:#f5dce2;
+      color:#8a7b78;
+      font-family:"Playfair Display",serif;
+      font-size:12px;
+      text-align:center;
+    }
+
+    @media (max-width:850px) {
+      .main-layout { grid-template-columns:145px minmax(0,1fr); }
+      .right-panel { display:none; }
+      .content { border-right:0; }
+    }
+
+    @media (max-width:600px) {
+      .page {
+        width:calc(100% - 18px);
+        margin:10px auto;
+        padding:5px;
+      }
+
+      .hero {
+        min-height:250px;
+        padding:25px 18px;
+      }
+
+      .hero-copy { max-width:100%; }
+      .hero-art { display:none; }
+
+      .main-layout { grid-template-columns:1fr; }
+      .sidebar {
+        border-right:0;
+        border-bottom:1px solid #dfc7b9;
+      }
+
+      .nav-links { grid-template-columns:repeat(2,1fr); }
+      .sidebar-note { display:none; }
+      .content { padding:13px 10px; }
+      .wordmark { font-size:38px; }
+      .wordmark-note { display:none; }
+      .welcome-box { grid-template-columns:1fr; }
+      .flower-picture { min-height:95px; }
+      .values { grid-template-columns:1fr; }
+      .value { min-height:0; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <header class="window-bar">
+      <a class="window-name" href="#home">𖦹 ecobloom’s little garden</a>
+      <div class="window-buttons" aria-hidden="true">
+        <span>−</span><span>□</span><span>×</span>
+      </div>
+    </header>
+
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p>✿ a little space to grow ✿</p>
+        <h1>Welcome to EcoBloom!</h1>
+        <span class="tagline">LET NATURE THRIVE<br>KEEP EARTH ALIVE</span>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <span class="sparkle one">✦</span>
+        <span class="plant">🌱</span>
+        <span class="sparkle two">✿</span>
+      </div>
+    </section>
+
+    <div class="ticker">
+      <span>✿ welcome ✿</span>
+      <span>grow gently</span>
+      <span>♡ care for our planet ♡</span>
+      <span>little steps, big blooms</span>
+    </div>
+
+    <div class="main-layout">
+      <aside class="sidebar">
+        <h2 class="side-title">Site Menu</h2>
+
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#home">The Homepage</a>
+          <a href="#about">Our Story</a>
+          <a href="#values">Our Values</a>
+          <a href="#hello">Say Hello</a>
+        </nav>
+
+        <div class="sidebar-note">
+          <strong>Garden note</strong><br>
+          Every little act of care helps something grow. ♡
+        </div>
+      </aside>
+
+      <section class="content" id="about">
+        <div class="content-heading">
+          <h2 class="wordmark">EcoBloom</h2>
+          <span class="wordmark-note">growing good things together</span>
+        </div>
+
+        <h3 class="welcome-title">
+          <img src="ecobloom-logo.png" alt="EcoBloom logo">
+          <span>Welcome to our little corner of the world! ✿</span>
+        </h3>
+
+        <article class="welcome-box">
+          <div>
+            <p>
+              Hello, and welcome to EcoBloom! We’re a nature-inspired brand
+              built around care, curiosity, and hope for a greener future.
+            </p>
+            <p>
+              This is a place to share our story and celebrate the little
+              everyday ideas that help us feel closer to the natural world.
+            </p>
+            <p><a href="#values">Take a peek at what we believe →</a></p>
+          </div>
+
+          <div class="flower-picture" aria-label="EcoBloom brand logo">
+            <img src="ecobloom-logo.png" alt="EcoBloom brand logo">
+          </div>
+        </article>
+
+        <section class="mini-section">
+          <h3>A note from EcoBloom</h3>
+          <p>
+            You don’t have to do everything perfectly to make a difference.
+            Start small, stay curious, and let your good intentions bloom.
+          </p>
+        </section>
+      </section>
+
+      <aside class="right-panel">
+        <div class="calendar" aria-label="December 2026 calendar">
+          <div class="month">December 2026</div>
+
+          <div class="days">
+            <span>Su</span><span>Mo</span><span>Tu</span><span>We</span>
+            <span>Th</span><span>Fr</span><span>Sa</span>
+          </div>
+
+          <div class="dates">
+            <span></span><span></span><span>1</span><span>2</span><span class="today">3</span><span>4</span><span>5</span>
+            <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span>
+            <span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span>
+            <span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span>
+            <span>27</span><span>28</span><span>29</span><span>30</span><span>31</span>
+          </div>
+        </div>
+
+        <div class="side-card">
+          <div class="side-card-art" aria-hidden="true">🪴</div>
+          <p>Little things can grow into lovely things.</p>
+        </div>
+      </aside>
+    </div>
+
+    <section class="values" id="values">
+      <article class="value">
+        <b>🌱 Keep growing</b>
+        <span>Stay curious and make room to learn.</span>
+      </article>
+
+      <article class="value">
+        <b>♡ Lead with care</b>
+        <span>Be thoughtful toward people and the planet.</span>
+      </article>
+
+      <article class="value">
+        <b>☀ Choose hope</b>
+        <span>Small steps can help shape a brighter future.</span>
+      </article>
+    </section>
+
+    <footer id="hello">
+      Thanks for visiting EcoBloom ·
+      <a href="mailto:hello@ecobloom.com">Say hello ♡</a>
+    </footer>
+  </main>
+</body>
 </html>
