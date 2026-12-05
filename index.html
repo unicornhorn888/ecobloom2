@@ -31,7 +31,12 @@
     <section class="hero" id="home">
       <div class="hero-copy">
         <p>✿ a little space to grow ✿</p>
-        <h1>EcoBloom</h1>
+
+        <img
+          class="hero-logo"
+          src="./ecobloom-logo.png"
+          alt="EcoBloom"
+        >
 
         <p class="home-introduction">
           Welcome to EcoBloom, where every small action can make a big difference.
@@ -74,27 +79,43 @@
           <a href="#climate-change">Climate Change</a>
           <a href="#solutions">Solutions</a>
           <a href="#eco-tips">Eco Tips</a>
-          <a href="#gallery">Gallery</a>
-          <a href="#contact">Contact</a>
         </nav>
 
         <div class="sidebar-note">
           <strong>Garden note</strong><br>
           Every little act of care helps something grow. ♡
         </div>
+
+        <section class="sidebar-gallery" aria-label="EcoBloom picture gallery">
+          <h3>Cute little things</h3>
+
+          <div class="sidebar-gallery-grid">
+            <div class="gallery-picture">
+              <img src="./ecobloom-picture1.png" alt="EcoBloom gallery picture 1">
+            </div>
+
+            <div class="gallery-picture">
+              <img src="./ecobloom-picture2.png" alt="EcoBloom gallery picture 2">
+            </div>
+
+            <div class="gallery-picture">
+              <img src="./ecobloom-picture3.png" alt="EcoBloom gallery picture 3">
+            </div>
+
+            <div class="gallery-picture">
+              <img src="./ecobloom-picture4.png" alt="EcoBloom gallery picture 4">
+            </div>
+          </div>
+        </section>
       </aside>
 
       <section class="content" id="about">
-        <div class="content-heading">
-          <h2 class="wordmark">EcoBloom</h2>
-          <span class="wordmark-note">growing good things together</span>
-        </div>
+        <h2 class="content-label">About EcoBloom</h2>
 
         <h3 class="welcome-title">
           Welcome to our little corner of the world! ✿
         </h3>
 
-        <!-- Video area stays between the welcome heading and the introduction. -->
         <section class="video-section" aria-label="EcoBloom video">
           <h3>Watch EcoBloom Grow</h3>
 
@@ -107,31 +128,25 @@
         </section>
 
         <article class="welcome-box">
-          <div>
-            <p>
-              EcoBloom is a small nature-inspired space dedicated to protecting
-              the planet. Together, we can learn about climate change and discover
-              simple actions that help build a healthier, greener future.
-            </p>
+          <p>
+            EcoBloom is a small nature-inspired space dedicated to protecting
+            the planet. Together, we can learn about climate change and discover
+            simple actions that help build a healthier, greener future.
+          </p>
 
-            <p>
-              EcoBloom is an environmental awareness platform dedicated to
-              protecting nature and promoting a cleaner, greener, and healthier
-              planet. Our mission is to spread awareness about environmental
-              problems, especially climate change, and inspire people to take action.
-            </p>
+          <p>
+            EcoBloom is an environmental awareness platform dedicated to
+            protecting nature and promoting a cleaner, greener, and healthier
+            planet. Our mission is to spread awareness about environmental
+            problems, especially climate change, and inspire people to take action.
+          </p>
 
-            <p>
-              We believe that everyone has a role in protecting the Earth. Through
-              education, awareness, and simple eco-friendly practices, we encourage
-              individuals and communities to reduce pollution, conserve natural
-              resources, plant trees, and protect wildlife. ༄˖°.🍃.ೃ࿔*:･
-            </p>
-          </div>
-
-          <div class="flower-picture" aria-label="EcoBloom brand logo">
-            <img src="./ecobloom-logo.png" alt="EcoBloom brand logo">
-          </div>
+          <p>
+            We believe that everyone has a role in protecting the Earth. Through
+            education, awareness, and simple eco-friendly practices, we encourage
+            individuals and communities to reduce pollution, conserve natural
+            resources, plant trees, and protect wildlife. ༄˖°.🍃.ೃ࿔*:･
+          </p>
         </article>
 
         <section class="mini-section" id="eco-tips">
@@ -164,13 +179,6 @@
           <p class="tip-text" id="tip-text" aria-live="polite"></p>
         </section>
       </section>
-
-      <aside class="right-panel">
-        <div class="side-card">
-          <div class="side-card-art" aria-hidden="true">🪴</div>
-          <p>Little things can grow into lovely things.</p>
-        </div>
-      </aside>
     </div>
 
     <section class="climate-section" id="climate-change">
@@ -202,35 +210,32 @@
       <article class="value">
         <b>🌱 Solution 1: Renewable Energy</b>
         <span>
-          Switching to renewable energy instead of non-renewable energy helps
-          replace coal and oil—the biggest sources of carbon dioxide—with solar,
-          wind, and hydropower. Cleaner power reduces heat trapped in the atmosphere
-          and supports farming and fishing communities. ࣪☁︎ּ ֶָ֢. ˖
+          Switching to renewable energy replaces coal and oil with solar, wind,
+          and hydropower. Cleaner power reduces carbon dioxide, protects
+          communities, and supports farming and fishing. ࣪☁︎ּ ֶָ֢. ˖
         </span>
       </article>
 
       <article class="value">
         <b>☘︎ Solution 2: Protect and Plant Trees</b>
         <span>
-          Protecting and planting trees helps prevent deforestation. Forests absorb
-          carbon dioxide and release oxygen, keeping carbon stored in the ground.
-          Trees also cool the air, prevent soil erosion, and protect watersheds that
-          farms and fisheries rely on. ☘︎ ݁˖
+          Protecting and planting trees prevents deforestation. Forests absorb
+          carbon dioxide and release oxygen, cool the air, prevent erosion, and
+          protect watersheds that farms and fisheries rely on. ☘︎ ݁˖
         </span>
       </article>
 
-      <article class="value" id="gallery">
+      <article class="value">
         <b>⚘ Solution 3: Reduce Waste</b>
         <span>
-          Reducing single-use plastic, composting food scraps, and repairing farm
-          tools and fishing nets instead of replacing them lowers emissions and
-          helps use resources wisely. Everyday actions add up when many people join
-          in. ⚘.⋆˚࿔
+          Reducing single-use plastic, composting food scraps, and repairing tools
+          instead of replacing them lowers emissions and conserves resources.
+          Small everyday actions add up when many people join in. ⚘.⋆˚࿔
         </span>
       </article>
     </section>
 
-    <footer id="contact">
+    <footer>
       Thanks for visiting EcoBloom ·
       <a href="mailto:hello@ecobloom.com">Say hello ♡</a>
     </footer>
