@@ -4,549 +4,50 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8e5e8">
-  <title>EcoBloom — Welcome</title>
+  <title>EcoBloom</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,600&family=Pacifico&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --ink: #526457;
-      --pink-light: #fff0f2;
-      --mint: #dcedd4;
-      --green: #83a779;
-      --cream: #fffdf6;
-      --border: #d8b8a7;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      color: var(--ink);
-      background:
-        radial-gradient(circle at 8% 12%, rgba(128,178,100,.55) 0 5px, transparent 6px),
-        radial-gradient(circle at 92% 17%, rgba(128,178,100,.48) 0 5px, transparent 6px),
-        repeating-linear-gradient(90deg, #fae9eb 0 30px, #fff 30px 31px);
-      font-family: "DM Sans", sans-serif;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .page {
-      width: min(1120px, calc(100% - 44px));
-      margin: 28px auto;
-      padding: 8px;
-      border: 2px solid #d6b397;
-      outline: 1px dashed #c99f8c;
-      background: #fff9ee;
-      box-shadow: 0 18px 55px rgba(107,75,79,.18);
-    }
-
-    .window-bar {
-      min-height: 48px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 7px 12px;
-      border: 1px solid #d9b39f;
-      border-radius: 12px 12px 4px 4px;
-      background: linear-gradient(90deg, #f8dce2, #f4e7f2, #e4f2dc);
-    }
-
-    .window-name {
-      color: #d486a1;
-      font-family: "Playfair Display", serif;
-      font-size: 16px;
-      font-style: italic;
-    }
-
-    .window-buttons {
-      display: flex;
-      gap: 6px;
-    }
-
-    .window-buttons span {
-      width: 27px;
-      height: 25px;
-      display: grid;
-      place-items: center;
-      border: 1px solid #d5b19e;
-      border-radius: 6px;
-      background: #fffaf3;
-      color: #aa8f83;
-    }
-
-    .hero {
-      min-height: 245px;
-      margin-top: 7px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 25px 6%;
-      border: 1px solid #d5b6a3;
-      background: linear-gradient(110deg, #f8dce3, #fff4d8 52%, #dff0d9);
-    }
-
-    .hero-copy {
-      max-width: 62%;
-    }
-
-    .hero-copy p {
-      margin: 0 0 8px;
-      color: #879b7b;
-      font-family: "Playfair Display", serif;
-      font-size: 14px;
-      font-style: italic;
-    }
-
-    .hero h1 {
-      margin: 0;
-      color: #e48eae;
-      font-family: "Pacifico", cursive;
-      font-size: clamp(42px, 7vw, 72px);
-      font-weight: 400;
-      line-height: 1.1;
-      text-shadow: 2px 3px #fff;
-    }
-
-    .hero .tagline {
-      display: inline-block;
-      margin-top: 12px;
-      padding: 7px 18px;
-      border: 1px solid #e4b7c3;
-      border-radius: 18px;
-      background: rgba(255,255,255,.78);
-      color: #8c7f7c;
-      font-family: "Playfair Display", serif;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: .08em;
-      line-height: 1.5;
-      text-align: center;
-    }
-
-    .hero-art {
-      position: relative;
-      width: 190px;
-      height: 190px;
-      flex: 0 0 190px;
-      display: grid;
-      place-items: center;
-      margin-right: 4%;
-      border: 3px solid rgba(255,255,255,.85);
-      border-radius: 48% 52% 44% 56%;
-      background: linear-gradient(145deg, #dceef2, #fff1ca 68%, #f6d2d7);
-      box-shadow: 0 8px 18px rgba(93,112,91,.12);
-      transform: rotate(4deg);
-    }
-
-    .hero-art .plant {
-      font-size: 95px;
-    }
-
-    .hero-art .sparkle {
-      position: absolute;
-      color: #e9bd57;
-      font-size: 25px;
-    }
-
-    .sparkle.one {
-      top: 9px;
-      left: 20px;
-    }
-
-    .sparkle.two {
-      right: 10px;
-      bottom: 20px;
-      color: #dc93ac;
-    }
-
-    .ticker {
-      padding: 8px 10px;
-      border: 1px solid #e5c7bd;
-      border-top: 0;
-      background: #e4f0dc;
-      color: #78906f;
-      font-family: "Playfair Display", serif;
-      font-size: 12px;
-      letter-spacing: .06em;
-      text-align: center;
-    }
-
-    .ticker span {
-      padding: 0 14px;
-    }
-
-    .main-layout {
-      display: grid;
-      grid-template-columns: 175px minmax(0, 1fr) 190px;
-      margin-top: 9px;
-      border: 1px solid #d8b8a7;
-      background: var(--cream);
-    }
-
-    .sidebar {
-      padding: 12px 9px;
-      border-right: 1px solid #dfc7b9;
-      background: #fffaf0;
-    }
-
-    .side-title {
-      margin: 0 0 6px;
-      padding: 7px 8px;
-      border: 1px solid #e3b4c1;
-      background: #f5d2dc;
-      color: white;
-      font-family: "Playfair Display", serif;
-      font-size: 18px;
-      text-align: center;
-    }
-
-    .nav-links {
-      display: grid;
-      gap: 4px;
-    }
-
-    .nav-links a {
-      padding: 7px 6px;
-      border: 1px solid #e9d8c6;
-      background: linear-gradient(90deg, #fff, #fff9e9);
-      color: #788c78;
-      font-family: "Playfair Display", serif;
-      font-size: 13px;
-    }
-
-    .nav-links a:nth-child(even) {
-      background: linear-gradient(90deg, #fff, #fce8ec);
-    }
-
-    .nav-links a::before {
-      content: "●";
-      margin-right: 7px;
-      color: #e7a5b2;
-      font-size: 9px;
-    }
-
-    .sidebar-note {
-      margin-top: 16px;
-      padding: 10px 8px;
-      border: 1px dashed #d9c2a9;
-      background: #f4f4df;
-      color: #829178;
-      font-family: "Playfair Display", serif;
-      font-size: 12px;
-      line-height: 1.6;
-      text-align: center;
-    }
-
-    .content {
-      min-width: 0;
-      padding: 17px;
-      border-right: 1px solid #dfc7b9;
-      background: rgba(255,255,255,.76);
-    }
-
-    .content-heading {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 0 4px 9px;
-      border-bottom: 1px dotted #d9b7ac;
-    }
-
-    .wordmark {
-      margin: 0;
-      color: #e28eaa;
-      font-family: "Pacifico", cursive;
-      font-size: 45px;
-      font-weight: 400;
-      line-height: 1.1;
-    }
-
-    .wordmark-note {
-      color: #91a47f;
-      font-family: "Playfair Display", serif;
-      font-size: 12px;
-      font-style: italic;
-    }
-
-    .welcome-title {
-      margin: 12px 0;
-      padding: 10px;
-      border: 1px solid #ead2d4;
-      background-color: #fff8f1;
-      background-image:
-        linear-gradient(45deg, #f8dce4 25%, transparent 25%),
-        linear-gradient(-45deg, #f8dce4 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #f8dce4 75%),
-        linear-gradient(-45deg, transparent 75%, #f8dce4 75%);
-      background-size: 16px 16px;
-      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
-      color: #cb86a0;
-      font-family: "Playfair Display", serif;
-      font-size: 15px;
-    }
-
-    .welcome-box {
-      display: grid;
-      grid-template-columns: 1fr 115px;
-      gap: 12px;
-      align-items: center;
-      padding: 10px;
-      border: 1px solid #e8d8ca;
-      background: #fffefa;
-    }
-
-    .welcome-box p {
-      margin: 0 0 10px;
-      color: #6f786d;
-      font-size: 13px;
-      line-height: 1.75;
-    }
-
-    .welcome-box p:last-child {
-      margin-bottom: 0;
-    }
-
-    .welcome-box a {
-      color: #8ba380;
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-
-    .welcome-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .flower-picture {
-      min-height: 125px;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      border: 1px solid #ead8c7;
-      background:
-        radial-gradient(circle at 30% 20%, #fff 0 7%, transparent 8%),
-        linear-gradient(145deg, #f8dce2, #fff1c8);
-    }
-
-    .flower-picture img {
-      width: 105px;
-      max-width: 105px;
-      height: 105px;
-      object-fit: contain;
-    }
-
-    .mini-section {
-      margin-top: 15px;
-      padding: 13px;
-      border: 1px dashed #ddc4b5;
-      background: #f4f7e9;
-    }
-
-    .mini-section h3 {
-      margin: 0 0 6px;
-      color: #829977;
-      font-family: "Playfair Display", serif;
-      font-size: 17px;
-    }
-
-    .mini-section p {
-      margin: 0;
-      color: #768174;
-      font-size: 12px;
-      line-height: 1.65;
-    }
-
-    .right-panel {
-      padding: 17px 11px;
-      background: #fffaf2;
-    }
-
-    .side-card {
-      padding: 8px;
-      border: 1px solid #e1c4b6;
-      background: white;
-      text-align: center;
-    }
-
-    .side-card-art {
-      min-height: 105px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(145deg, #e4f0dc, #f7dfe3);
-      font-size: 60px;
-    }
-
-    .side-card p {
-      margin: 8px 2px 2px;
-      color: #84937c;
-      font-family: "Playfair Display", serif;
-      font-size: 12px;
-    }
-
-    .values {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 9px;
-      margin-top: 9px;
-      padding: 12px;
-      border: 1px solid #d8b8a7;
-      background: #fffaf2;
-    }
-
-    .value {
-      min-height: 104px;
-      padding: 11px;
-      border: 1px solid #ead4c8;
-      background: #f9e6e9;
-      text-align: center;
-    }
-
-    .value:nth-child(2) {
-      background: #e8f1df;
-    }
-
-    .value:nth-child(3) {
-      background: #fff1cc;
-    }
-
-    .value b {
-      display: block;
-      margin-bottom: 4px;
-      color: #75876f;
-      font-family: "Playfair Display", serif;
-      font-size: 14px;
-    }
-
-    .value span {
-      color: #7d8275;
-      font-size: 11px;
-      line-height: 1.5;
-    }
-
-    footer {
-      margin-top: 9px;
-      padding: 11px;
-      border: 1px solid #d8b8a7;
-      background: #f5dce2;
-      color: #8a7b78;
-      font-family: "Playfair Display", serif;
-      font-size: 12px;
-      text-align: center;
-    }
-
-    @media (max-width: 850px) {
-      .main-layout {
-        grid-template-columns: 145px minmax(0, 1fr);
-      }
-
-      .right-panel {
-        display: none;
-      }
-
-      .content {
-        border-right: 0;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .page {
-        width: calc(100% - 18px);
-        margin: 10px auto;
-        padding: 5px;
-      }
-
-      .hero {
-        min-height: 250px;
-        padding: 25px 18px;
-      }
-
-      .hero-copy {
-        max-width: 100%;
-      }
-
-      .hero-art {
-        display: none;
-      }
-
-      .main-layout {
-        grid-template-columns: 1fr;
-      }
-
-      .sidebar {
-        border-right: 0;
-        border-bottom: 1px solid #dfc7b9;
-      }
-
-      .nav-links {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .sidebar-note {
-        display: none;
-      }
-
-      .content {
-        padding: 13px 10px;
-      }
-
-      .wordmark {
-        font-size: 38px;
-      }
-
-      .wordmark-note {
-        display: none;
-      }
-
-      .welcome-box {
-        grid-template-columns: 1fr;
-      }
-
-      .flower-picture {
-        min-height: 95px;
-      }
-
-      .values {
-        grid-template-columns: 1fr;
-      }
-
-      .value {
-        min-height: 0;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 
 <body>
   <main class="page">
     <header class="window-bar">
-      <a class="window-name" href="#home">𖦹 ecobloom’s little garden</a>
+      <a class="window-name" href="#home">
+        <img src="./ecobloom-logo.png" alt="" class="header-logo">
+        <span>EcoBloom’s little garden</span>
+      </a>
+
       <div class="window-buttons" aria-hidden="true">
-        <span>−</span><span>□</span><span>×</span>
+        <span>−</span>
+        <span>□</span>
+        <span>×</span>
       </div>
     </header>
 
     <section class="hero" id="home">
       <div class="hero-copy">
         <p>✿ a little space to grow ✿</p>
-        <h1>Welcome to EcoBloom!</h1>
-        <span class="tagline">LET NATURE THRIVE<br>KEEP EARTH ALIVE</span>
+        <h1>EcoBloom</h1>
+
+        <p class="home-introduction">
+          Welcome to EcoBloom, where every small action can make a big difference.
+          Discover how climate change affects our planet and learn simple ways to
+          protect the environment. Together, we can create a cleaner, greener, and
+          more sustainable future.
+        </p>
+
+        <span class="tagline">Small Actions, A Greener Tomorrow</span>
+
+        <div class="hero-actions">
+          <a class="hero-button" href="#solutions">Explore More</a>
+          <button class="hero-button" id="fact-button" type="button">
+            Learn More About Climate Change
+          </button>
+        </div>
       </div>
 
       <div class="hero-art" aria-hidden="true">
@@ -593,6 +94,18 @@
           Welcome to our little corner of the world! ✿
         </h3>
 
+        <!-- Video area stays between the welcome heading and the introduction. -->
+        <section class="video-section" aria-label="EcoBloom video">
+          <h3>Watch EcoBloom Grow</h3>
+
+          <div class="video-box">
+            <video controls muted playsinline preload="metadata">
+              <source src="./ecobloom-video.mp4" type="video/mp4">
+              Your browser does not support HTML video.
+            </video>
+          </div>
+        </section>
+
         <article class="welcome-box">
           <div>
             <p>
@@ -602,28 +115,53 @@
             </p>
 
             <p>
-              Climate change affects our environment, wildlife, communities,
-              and future generations. Every thoughtful choice can help create
-              positive change.
+              EcoBloom is an environmental awareness platform dedicated to
+              protecting nature and promoting a cleaner, greener, and healthier
+              planet. Our mission is to spread awareness about environmental
+              problems, especially climate change, and inspire people to take action.
             </p>
 
-            <p class="welcome-actions">
-              <a href="#solutions">Explore More →</a>
-              <a href="#climate-change">Learn About Climate Change →</a>
+            <p>
+              We believe that everyone has a role in protecting the Earth. Through
+              education, awareness, and simple eco-friendly practices, we encourage
+              individuals and communities to reduce pollution, conserve natural
+              resources, plant trees, and protect wildlife. ༄˖°.🍃.ೃ࿔*:･
             </p>
           </div>
 
           <div class="flower-picture" aria-label="EcoBloom brand logo">
-            <img src="ecobloom-logo.png" alt="EcoBloom brand logo">
+            <img src="./ecobloom-logo.png" alt="EcoBloom brand logo">
           </div>
         </article>
 
         <section class="mini-section" id="eco-tips">
-          <h3>A note from EcoBloom</h3>
+          <h3>Eco Tips</h3>
+
           <p>
-            You don’t have to do everything perfectly to make a difference.
-            Start small, stay curious, and let your good intentions bloom.
+            <strong>Eco Tip 1:</strong>
+            Turn off lights and unplug appliances you're not using. Saving
+            electricity means less fuel burned for power, which helps keep farming
+            communities breathing cleaner air. ˚˖𓍢ִ໋❀
           </p>
+
+          <p>
+            <strong>Eco Tip 2:</strong>
+            Bring your own bag, tumbler, and food container. Less plastic waste
+            means cleaner soil and water for the fields and the people who work
+            them. ˖᯽ ݁˖
+          </p>
+
+          <p>
+            <strong>Eco Tip 3:</strong>
+            Plant greens wherever you can. Plants and trees soak up carbon dioxide
+            and keep the land cooler, which supports healthier crops and livestock.
+            ⊹ ࣪ ˖
+          </p>
+
+          <button class="tip-button" id="tip-button" type="button">
+            Show me an eco tip ♡
+          </button>
+          <p class="tip-text" id="tip-text" aria-live="polite"></p>
         </section>
       </section>
 
@@ -635,20 +173,60 @@
       </aside>
     </div>
 
-    <section class="values" id="solutions">
-      <article class="value" id="climate-change">
-        <b>🌱 Learn and protect</b>
-        <span>Understand climate change and protect the environment.</span>
-      </article>
+    <section class="climate-section" id="climate-change">
+      <h2>Climate Change</h2>
 
-      <article class="value" id="gallery">
-        <b>♡ Lead with care</b>
-        <span>Be thoughtful toward people, wildlife, and the planet.</span>
+      <p>
+        Climate change is the long-term shift in Earth’s temperatures and weather
+        patterns. It is happening mainly because people burn coal, oil and gas,
+        which release greenhouse gases. These gases trap heat in the atmosphere,
+        making the planet warmer.
+      </p>
+
+      <p>
+        As Earth warms, sea levels rise and heatwaves, heavy rainfall and droughts
+        can become more severe. These changes can affect people, wildlife and
+        ecosystems. In the Philippines, climate change can increase risks from
+        extreme heat, intense rain and coastal flooding.
+      </p>
+
+      <p>
+        We can help limit climate change by saving energy, choosing cleaner
+        transport, reducing waste and protecting forests and mangroves. We can also
+        prepare for its effects by caring for our communities and environment.
+        (˶ᵔ ᵕ ᵔ˶) ⊹ ࣪ ˖
+      </p>
+    </section>
+
+    <section class="values" id="solutions">
+      <article class="value">
+        <b>🌱 Solution 1: Renewable Energy</b>
+        <span>
+          Switching to renewable energy instead of non-renewable energy helps
+          replace coal and oil—the biggest sources of carbon dioxide—with solar,
+          wind, and hydropower. Cleaner power reduces heat trapped in the atmosphere
+          and supports farming and fishing communities. ࣪☁︎ּ ֶָ֢. ˖
+        </span>
       </article>
 
       <article class="value">
-        <b>☀ Choose sustainable</b>
-        <span>Small actions can help shape a greener future.</span>
+        <b>☘︎ Solution 2: Protect and Plant Trees</b>
+        <span>
+          Protecting and planting trees helps prevent deforestation. Forests absorb
+          carbon dioxide and release oxygen, keeping carbon stored in the ground.
+          Trees also cool the air, prevent soil erosion, and protect watersheds that
+          farms and fisheries rely on. ☘︎ ݁˖
+        </span>
+      </article>
+
+      <article class="value" id="gallery">
+        <b>⚘ Solution 3: Reduce Waste</b>
+        <span>
+          Reducing single-use plastic, composting food scraps, and repairing farm
+          tools and fishing nets instead of replacing them lowers emissions and
+          helps use resources wisely. Everyday actions add up when many people join
+          in. ⚘.⋆˚࿔
+        </span>
       </article>
     </section>
 
@@ -657,5 +235,45 @@
       <a href="mailto:hello@ecobloom.com">Say hello ♡</a>
     </footer>
   </main>
+
+  <div class="loading-screen" id="loading-screen" aria-live="polite">
+    <div class="loading-card">
+      <span class="loading-flower" aria-hidden="true">✿</span>
+      <p>Growing your garden...</p>
+      <div class="loading-track"><span></span></div>
+    </div>
+  </div>
+
+  <div class="welcome-modal" id="welcome-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Close welcome popup">×</button>
+      <span class="modal-flower" aria-hidden="true">🌼</span>
+      <h2 id="modal-title">Welcome to EcoBloom!</h2>
+      <p>Let nature thrive and keep Earth alive. We’re happy you’re here!</p>
+      <button class="modal-button" id="modal-continue" type="button">Let’s bloom ♡</button>
+    </div>
+  </div>
+
+  <div class="fact-modal" id="fact-modal" hidden>
+    <div class="fact-card" role="dialog" aria-modal="true" aria-labelledby="fact-title">
+      <button class="fact-close" id="fact-close" type="button" aria-label="Close climate facts">×</button>
+      <h2 id="fact-title">Climate Facts</h2>
+
+      <p>
+        Did you know that a single mature tree can absorb around 22 kg of carbon
+        dioxide a year? That's one reason reforestation matters. ⋆˚࿔
+      </p>
+
+      <p>
+        Did you know that healthy soil stores carbon? Composting and cover crops
+        keep carbon in the ground instead of the air. ⊹ ࣪ ˖
+      </p>
+
+      <p>
+        Did you know that farmers are among the first to feel climate change,
+        through unpredictable rains and longer droughts? ⋆˚꩜｡
+      </p>
+    </div>
+  </div>
 </body>
 </html>
